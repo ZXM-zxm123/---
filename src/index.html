@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宝石迷阵</title>
+</head>
+<body>
+  <div id="app">
+    <div class="game-container">
+      <div class="screen" id="menu-screen">
+        <div class="menu-content">
+          <h1 class="game-title">宝石迷阵</h1>
+          <div class="high-score-display">
+            <span>最高分: <span id="menu-high-score">0</span></span>
+          </div>
+          <div class="menu-buttons">
+            <button class="menu-btn" id="btn-timed-mode">限时模式</button>
+            <button class="menu-btn" id="btn-level-mode">关卡模式</button>
+            <button class="menu-btn" id="btn-settings">设置</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="screen hidden" id="level-select-screen">
+        <div class="level-select-content">
+          <h2 class="screen-title">选择关卡</h2>
+          <div class="level-grid" id="level-grid"></div>
+          <button class="back-btn" id="btn-back-from-levels">返回</button>
+        </div>
+      </div>
+      
+      <div class="screen hidden" id="settings-screen">
+        <div class="settings-content">
+          <h2 class="screen-title">设置</h2>
+          <div class="theme-section">
+            <h3>选择主题</h3>
+            <div class="theme-options" id="theme-options"></div>
+          </div>
+          <div class="info-section">
+            <p>最高分: <span id="settings-high-score">0</span></p>
+          </div>
+          <button class="back-btn" id="btn-back-from-settings">返回</button>
+        </div>
+      </div>
+      
+      <div class="screen hidden" id="game-screen">
+        <div class="game-header">
+          <div class="game-info">
+            <div class="info-item">
+              <span class="info-label">分数</span>
+              <span class="info-value" id="current-score">0</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label" id="mode-label">步数</span>
+              <span class="info-value" id="mode-value">30</span>
+            </div>
+            <div class="info-item combo-item">
+              <span class="info-label">连击</span>
+              <span class="info-value combo-value" id="combo-value">x1</span>
+            </div>
+          </div>
+          <div class="game-controls">
+            <button class="control-btn" id="btn-pause">暂停</button>
+            <button class="control-btn" id="btn-refresh">刷新 (<span id="refresh-count">3</span>)</button>
+          </div>
+        </div>
+        
+        <div class="target-display hidden" id="target-display">
+          <span>目标分数: <span id="target-score">500</span></span>
+        </div>
+        
+        <div class="game-grid-container">
+          <div class="game-grid" id="game-grid"></div>
+        </div>
+      </div>
+      
+      <div class="screen hidden" id="pause-screen">
+        <div class="pause-content">
+          <h2 class="screen-title">游戏暂停</h2>
+          <div class="pause-buttons">
+            <button class="menu-btn" id="btn-resume">继续游戏</button>
+            <button class="menu-btn" id="btn-quit">退出游戏</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="screen hidden" id="game-over-screen">
+        <div class="game-over-content">
+          <h2 class="screen-title" id="game-over-title">游戏结束</h2>
+          <div class="final-score">
+            <p>最终得分</p>
+            <p class="score-number" id="final-score">0</p>
+          </div>
+          <div class="game-over-buttons">
+            <button class="menu-btn" id="btn-retry">再玩一次</button>
+            <button class="menu-btn" id="btn-menu">返回菜单</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="screen hidden" id="level-complete-screen">
+        <div class="level-complete-content">
+          <h2 class="screen-title">关卡完成!</h2>
+          <div class="final-score">
+            <p>获得分数</p>
+            <p class="score-number" id="level-score">0</p>
+          </div>
+          <div class="level-complete-buttons">
+            <button class="menu-btn" id="btn-next-level">下一关</button>
+            <button class="menu-btn" id="btn-levels-menu">返回关卡选择</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
