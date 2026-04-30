@@ -227,23 +227,44 @@ export class GameLogic {
     const emptyPositions: Position[] = [];
     
     for (let col = 0; col < GRID_SIZE; col++) {
-      let writeRow = GRID_SIZE - 1;
+      const columnGems: (Gem | null)[] = [];
       
-      for (let row = GRID_SIZE - 1; row >= 0; row--) {
+      for (let row = 0; row < GRID_SIZE; row++) {
         const gem = this.grid.getGem({ row, col });
-        
-        if (gem) {
-          if (row !== writeRow) {
-            this.grid.setGem({ row, col }, null);
-            this.grid.setGem({ row: writeRow, col }, gem);
-            gem.isFalling = true;
-            fellGems.push(gem);
-          }
-          writeRow--;
-        }
+        columnGems.push(gem);
       }
       
-      for (let row = writeRow; row >= 0; row--) {
+      const nonNullGems: Gem[] = columnGems.filter((gem): gem is Gem => gem !== null);
+      
+      const newColumnGems: (Gem | null)[] = [];
+      const emptyCount = GRID_SIZE - nonNullGems.length;
+      
+      for (let i = 0; i < emptyCount; i++) {
+        newColumnGems.push(null);
+      }
+      
+      for (const gem of nonNullGems) {
+        newColumnGems.push(gem);
+      }
+      
+      for (let row = 0; row < GRID_SIZE; row++) {
+        const oldGem = columnGems[row];
+        const newGem = newColumnGems[row];
+        
+        if (oldGem !== newGem) {
+          if (newGem) {
+            const oldPos = newGem.position;
+            if (oldPos.row !== row) {
+              newGem.isFalling = true;
+              fellGems.push(newGem);
+            }
+          }
+        }
+        
+        this.grid.setGem({ row, col }, newGem);
+      }
+      
+      for (let row = 0; row < emptyCount; row++) {
         emptyPositions.push({ row, col });
       }
     }
@@ -262,8 +283,11 @@ export class GameLogic {
       columns[pos.col].push(pos);
     }
     
-    for (const col in columns) {
-      const positions = columns[col].sort((a, b) => a.row - b.row);
+    for (const colKey in columns) {
+      const col = parseInt(colKey);
+      const positions = columns[colKey];
+      
+      positions.sort((a, b) => a.row - b.row);
       
       for (let i = 0; i < positions.length; i++) {
         const pos = positions[i];
