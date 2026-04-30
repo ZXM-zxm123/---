@@ -223,7 +223,7 @@ export class GameEngine {
     }
   }
   
-  selectGem(pos: Position): Gem | null {
+  async selectGem(pos: Position): Promise<Gem | null> {
     if (this.state !== GameState.PLAYING || this.isProcessing) {
       return null;
     }
@@ -244,8 +244,10 @@ export class GameEngine {
     }
     
     if (isAdjacent(this.selectedGem.position, pos)) {
-      const result = this.trySwap(this.selectedGem.position, pos);
+      const firstPos = { ...this.selectedGem.position };
       this.selectedGem = null;
+      
+      const result = await this.trySwap(firstPos, pos);
       return result ? gem : null;
     }
     
