@@ -346,8 +346,8 @@ class GameUI {
     return element;
   }
 
-  private handleCellClick(pos: Position): void {
-    const gem = this.engine.selectGem(pos);
+  private async handleCellClick(pos: Position): Promise<void> {
+    const gem = await this.engine.selectGem(pos);
     this.updateGemSelection();
   }
 
